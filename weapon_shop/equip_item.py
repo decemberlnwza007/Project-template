@@ -9,7 +9,17 @@ def equip_item(person, weapon):
 #   - ผ่านทั้งคู่ -> หักเงิน, เปลี่ยน equipment เป็นชื่ออาวุธ, บวก bonus เข้า power
 #   - return {"status": True/False, "message": ข้อความบอกผล}
     # TODO: เขียนโค้ดตรงนี้
-    pass
+    if person["money"] >= weapon["price"]:
+        if person["equipment"] == "ไม่มี":
+            person["money"] -= weapon["price"]
+            person["equipment"] = weapon["name"]
+            person["power"] += weapon["bonus"]
+            return {"status": True, "message": "ซื้อได้"}
+        else:
+            return {"status": False, "message": "ซื้อไม่ได้"}
+    else:
+        return {"status": False, "message": "ซื้อไม่ได้"}
+
 
 
 # ทดสอบเฉพาะไฟล์ตัวเอง: พิมพ์  python -m weapon_shop.equip_item
