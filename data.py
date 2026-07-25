@@ -4,7 +4,7 @@
 # =====================================================
 
 family_members = [
-    {"name": "Tony", "age": 35, "role": "Hitman", "power": 7, "money": 5000000, "equipment": "ไม่มี"},
+    {"name": "Tony", "age": 35, "role": "Hitman", "power": 7, "money": 500000, "equipment": "ไม่มี"},
     {"name": "Luigi", "age": 28, "role": "Hitman", "power": 4, "money": 150000, "equipment": "ไม่มี"}
 ]
 
@@ -13,3 +13,4 @@ weapons_catalog = {
     "2": {"name": "ปืนพก 9mm", "price": 50000, "bonus": 5},
     "3": {"name": "ปืนกล Thompson", "price": 150000, "bonus": 10}
 }
+

@@ -3,25 +3,26 @@
 #  หน้าที่: ซื้อและสวมใส่อาวุธให้ลูกน้อง (เช็คเงื่อนไข 2 อย่างก่อน)
 # =====================================================
 from data import family_members,weapons_catalog
+
 def equip_item(person, weapon):
 #   - เช็คเงิน: เงินของ person ไม่พอราคา weapon -> ซื้อไม่ได้
 #   - เช็คอาวุธ: person มีอาวุธอยู่แล้ว (equipment ไม่ใช่ "ไม่มี") -> ใส่เพิ่มไม่ได้
 #   - ผ่านทั้งคู่ -> หักเงิน, เปลี่ยน equipment เป็นชื่ออาวุธ, บวก bonus เข้า power
 #   - return {"status": True/False, "message": ข้อความบอกผล}
     if person['money'] < weapon['price']:
-        return 'เงินไม่เพียงพอสำหรับอาวุธ'
+        return False
     elif person['equipment'] != 'ไม่มี' :
-        return 'ใส่เพิ่มไม่ได้'
+        return False
     elif person['money'] >= weapon['price'] and person['equipment'] == 'ไม่มี' :
         midas = person['money'] - weapon['price']
-        person['price'] = midas
-        person['equipment'] = gun['name']
+        person['money'] = midas
+        person['equipment'] = weapon['name']
 
         return True
 
 
         
-        pass
+        
 
 # family_members = [
 #     {"name": "Tony", "age": 35, "role": "Hitman", "power": 7, "money": 5000000, "equipment": "ไม่มี"},
@@ -35,7 +36,7 @@ def equip_item(person, weapon):
 # }
 # ทดสอบเฉพาะไฟล์ตัวเอง: พิมพ์  python -m weapon_shop.equip_item
 if __name__ == "__main__":
-    vito = {"name": "Vito", "money": 60000, "power": 5, "equipment": "ไม่มี"}
+    vito = {"name": "Vito", "money": 5000000, "power": 5, "equipment": "ไม่มี"}
     gun = {"name": "ปืนพก 9mm", "price": 50000, "bonus": 5}
 
     print(equip_item(vito, gun))   # ต้องได้ status True
